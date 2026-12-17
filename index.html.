@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cimahi Football Academy (CFA) — Akademi Sepak Bola Modern</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.22), transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(16, 185, 129, 0.30), transparent 45%),
+                linear-gradient(135deg, #041d16 0%, #073225 50%, #031510 100%);
+        }
+        .pitch-grid {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-[#041d16]/95 backdrop-blur-md border-b border-emerald-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-emerald-600 flex items-center justify-center shadow-lg border border-amber-200/40">
+                        <i class="fa-solid fa-futbol text-white text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-sm sm:text-lg font-black tracking-tight text-white leading-none">CIMAHI</span>
+                        <span class="block text-[10px] sm:text-xs font-bold tracking-widest text-amber-400 uppercase mt-0.5">Football Academy</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-emerald-100">
+                    <a href="#beranda" class="hover:text-amber-400 transition">Beranda</a>
+                    <a href="#tentang" class="hover:text-amber-400 transition">Tentang</a>
+                    <a href="#kegiatan" class="hover:text-amber-400 transition">Kegiatan</a>
+                    <a href="#anggota" class="hover:text-amber-400 transition">Anggota & Raport</a>
+                    <a href="#program" class="hover:text-amber-400 transition">Program</a>
+                    <a href="#jadwal" class="hover:text-amber-400 transition">Jadwal</a>
+                    <a href="#daftar" class="hover:text-amber-400 transition">Daftar</a>
+                </nav>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <a href="https://absensi-cfa-absensi-cfa.9hp1j7.easypanel.host/" target="_blank" rel="noopener"
+                        class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-clipboard-check text-amber-400"></i> Absensi
+                    </a>
+                    <a href="#daftar"
+                        class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-[#041d16] text-xs font-extrabold shadow-lg transition">
+                        Gabung Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()"
+                    class="md:hidden p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#06281e] border-t border-emerald-800/60 px-4 py-4 space-y-2">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Beranda</a>
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Tentang Kami</a>
+            <a href="#kegiatan" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Profil Kegiatan</a>
+            <a href="#anggota" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Anggota & Raport</a>
+            <a href="#program" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Program Usia</a>
+            <a href="#jadwal" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Jadwal Latihan</a>
+            <a href="#daftar" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-white hover:text-amber-400">Pendaftaran</a>
+            <div class="pt-2 border-t border-emerald-800 flex flex-col gap-2">
+                <a href="https://absensi-cfa-absensi-cfa.9hp1j7.easypanel.host/" target="_blank" rel="noopener"
+                    class="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-center text-xs font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-clipboard-check text-amber-400"></i> Buka Absensi CFA
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="bg-[#041d16] hero-bg pitch-grid text-white py-16 sm:py-24 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-trophy"></i> Pembinaan Sepak Bola Usia Dini • Kota Cimahi
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                    Mencetak Generasi <span class="text-emerald-400">Juara</span> di Atas Lapangan Hijau
+                </h1>
+                <p class="text-white/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    <strong class="text-amber-300">Cimahi Football Academy (CFA)</strong> membina karakter, disiplin, teknik individu, dan kecerdasan taktik pemain usia <strong class="text-amber-300">5–16 tahun</strong> dengan kurikulum berstandar modern dan pelatih berlisensi.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#daftar"
+                        class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-[#041d16] font-extrabold text-sm shadow-xl shadow-amber-900/30 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-user-plus"></i> Daftar Trial Gratis
+                    </a>
+                    <a href="https://absensi-cfa-absensi-cfa.9hp1j7.easypanel.host/" target="_blank" rel="noopener"
+                        class="px-6 py-3.5 rounded-2xl bg-emerald-800/80 hover:bg-emerald-700 text-white border border-emerald-400/60 font-bold text-sm backdrop-blur-md flex items-center gap-2 transition">
+                        <i class="fa-solid fa-clipboard-check text-amber-400"></i> Portal Absensi Anggota
+                    </a>
+                </div>
+
+                <!-- Mini Stats -->
+                <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg border-t border-emerald-700/80">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-black text-amber-400">KU-8–17</p>
+                        <p class="text-[11px] sm:text-xs text-white/90 font-semibold">Kelompok Usia</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-black text-emerald-400">100%</p>
+                        <p class="text-[11px] sm:text-xs text-white/90 font-semibold">Absensi Digital</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-black text-white">Cimahi</p>
+                        <p class="text-[11px] sm:text-xs text-white/90 font-semibold">Jawa Barat</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Card -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-3xl overflow-hidden border-2 border-amber-400/30 shadow-2xl bg-emerald-950/60">
+                    <img src="https://placehold.co/700x520/06281e/f59e0b?text=CIMAHI+FOOTBALL+ACADEMY"
+                        onerror="this.src='https://placehold.co/700x520/06281e/10b981?text=CFA+CIMAHI'"
+                        alt="Latihan Cimahi Football Academy" class="w-full h-72 sm:h-96 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#041d16] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 bg-[#041d16]/85 backdrop-blur-md border border-amber-400/30 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Sesi Latihan Rutin</p>
+                            <p class="text-sm font-extrabold text-white">Senin, Rabu & Jum'at</p>
+                        </div>
+                        <a href="#jadwal" class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#041d16] text-xs font-extrabold hover:bg-amber-300 transition">
+                            Lihat Jadwal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="tentang" class="py-16 sm:py-20 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Tentang Kami</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">Lebih dari Sekadar Sepak Bola</h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    CFA hadir sebagai wadah pembinaan sepak bola usia dini di Kota Cimahi yang menekankan keseimbangan antara prestasi olahraga, pendidikan karakter, dan kebersamaan keluarga besar akademi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Kurikulum Bertahap</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Materi latihan disusun sesuai usia perkembangan pemain: mulai dari penguasaan bola dasar (fun football) hingga taktik bermain tim.
+                    </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-400 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Karakter & Disiplin</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Menanamkan sikap sportif, kerja keras, respek terhadap pelatih, rekan setim, serta orang tua di dalam dan luar lapangan.
+                    </p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Manajemen Modern</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Dilengkapi sistem absensi digital real-time berbasis VPS sehingga orang tua dan official dapat memantau kehadiran dengan mudah.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Kelompok Usia -->
+    <section id="program" class="py-16 sm:py-20 px-4 bg-[#06281e] text-white pitch-grid">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Program Akademi</span>
+                <h2 class="text-2xl sm:text-4xl font-black mt-1">Kelompok Usia (KU)</h2>
+                <p class="text-sm text-emerald-100 mt-2">Pilih kelompok usia yang sesuai dengan tahun kelahiran putra/putri Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-6 rounded-3xl bg-white/5 border border-emerald-500/30 hover:border-amber-400/70 transition">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-3">KU-8 / KU-9</span>
+                    <h3 class="text-lg font-extrabold mb-2">Grassroots</h3>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">Fokus pada koordinasi gerak, kecintaan terhadap sepak bola, dribbling, dan passing dasar dalam suasana menyenangkan.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 border border-emerald-500/30 hover:border-amber-400/70 transition">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-3">KU-10 / KU-12</span>
+                    <h3 class="text-lg font-extrabold mb-2">Foundation</h3>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">Penguatan teknik dasar (ball mastery, first touch, shooting) serta pengenalan permainan kelompok kecil (small-sided games).</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 border border-emerald-500/30 hover:border-amber-400/70 transition">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-3">KU-13 / KU-14</span>
+                    <h3 class="text-lg font-extrabold mb-2">Development</h3>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">Pemahaman posisi, kombinasi menyerang & bertahan, pengambilan keputusan cepat, serta peningkatan kebugaran fisik.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 border border-emerald-500/30 hover:border-amber-400/70 transition">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-3">KU-15 / KU-17</span>
+                    <h3 class="text-lg font-extrabold mb-2">Elite Youth</h3>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">Taktik tim 11v11, mentalitas kompetisi, persiapan turnamen regional/nasional, serta pembekalan fisik modern.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal Latihan -->
+    <section id="jadwal" class="py-16 sm:py-20 px-4 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Jadwal Resmi</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">Jadwal Latihan Rutin</h2>
+                <p class="text-sm text-slate-600 mt-2">Seluruh sesi latihan dilaksanakan 3 kali seminggu dengan pendampingan pelatih CFA.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-3">Senin</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">15.30 – 17.30 WIB</h3>
+                    <p class="text-xs text-slate-600 mt-1.5">Teknik Dasar & Ball Mastery</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-3">Rabu</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">15.30 – 17.30 WIB</h3>
+                    <p class="text-xs text-slate-600 mt-1.5">Fisik, Koordinasi & Small-Sided Games</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-3">Jum'at</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">15.30 – 17.30 WIB</h3>
+                    <p class="text-xs text-slate-600 mt-1.5">Taktik Tim & Internal Game</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Kegiatan Kami -->
+    <section id="kegiatan" class="py-16 sm:py-20 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Dokumentasi & Aktivitas</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1">Profil Kegiatan Kami</h2>
+                <p class="text-sm text-slate-600 mt-2">Rangkaian kegiatan pembinaan rutin, uji coba, dan kejuaraan yang diikuti siswa Cimahi Football Academy.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-slate-50">
+                    <img src="https://placehold.co/600x380/06281e/f59e0b?text=Latihan+Rutin+CFA"
+                        onerror="this.src='https://placehold.co/600x380/06281e/10b981?text=Latihan+Rutin'"
+                        alt="Latihan Rutin CFA" class="w-full h-44 object-cover">
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Senin • Rabu • Jum'at</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Latihan Teknik & Taktik</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pengembangan ball mastery, passing, shooting, dan koordinasi tim sesuai kurikulum usia.</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-slate-50">
+                    <img src="https://placehold.co/600x380/073225/f59e0b?text=Friendly+Match"
+                        onerror="this.src='https://placehold.co/600x380/073225/10b981?text=Uji+Coba'"
+                        alt="Friendly Match" class="w-full h-44 object-cover">
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Akhir Pekan</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Friendly Match / Uji Coba</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Mengasah mental bertanding melawan akademi sepak bola lain di Cimahi dan Bandung Raya.</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-slate-50">
+                    <img src="https://placehold.co/600x380/041d16/f59e0b?text=Festival+%26+Turnamen"
+                        onerror="this.src='https://placehold.co/600x380/041d16/10b981?text=Turnamen'"
+                        alt="Festival & Turnamen" class="w-full h-44 object-cover">
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Kompetisi Resmi</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Festival & Turnamen</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Partisipasi aktif pada liga usia dini, piala daerah, dan turnamen antar-SSB tingkat Jawa Barat.</p>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-slate-50">
+                    <img src="https://placehold.co/600x380/0b3b2c/f59e0b?text=Evaluasi+%26+Raport"
+                        onerror="this.src='https://placehold.co/600x380/0b3b2c/10b981?text=Raport+Siswa'"
+                        alt="Evaluasi & Raport" class="w-full h-44 object-cover">
+                    <div class="p-4">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Berkala</span>
+                        <h3 class="text-base font-extrabold text-slate-900 mt-1">Evaluasi & Pembagian Raport</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Penilaian perkembangan teknik, fisik, taktik, dan kedisiplinan setiap siswa bersama orang tua.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daftar Nama Anggota & Tab Hasil Raport -->
+    <section id="anggota" class="py-16 sm:py-20 px-4 bg-[#041d16] text-white pitch-grid">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Database Akademi</span>
+                <h2 class="text-2xl sm:text-4xl font-black mt-1">Daftar Anggota & Hasil Raport</h2>
+                <p class="text-sm text-emerald-100 mt-2">Pilih tab di bawah ini untuk melihat daftar nama anggota aktif atau hasil raport evaluasi pemain.</p>
+            </div>
+
+            <!-- Tab Pilihan -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex p-1.5 rounded-2xl bg-white/10 border border-emerald-500/30 backdrop-blur-md">
+                    <button id="tabBtnAnggota" type="button" onclick="switchInfoTab('anggota')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-[#041d16] shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-users"></i> Daftar Nama Anggota
+                    </button>
+                    <button id="tabBtnRaport" type="button" onclick="switchInfoTab('raport')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-lines"></i> Hasil Raport Pemain
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Tab: Daftar Nama Anggota -->
+            <div id="panelTabAnggota" class="bg-white/95 text-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Skuad Aktif Cimahi Football Academy</h3>
+                        <p class="text-xs text-slate-500">Daftar contoh anggota aktif berdasarkan kelompok usia.</p>
+                    </div>
+                    <input id="memberSearchInput" type="text" oninput="renderMembersTable()" placeholder="Cari nama atau KU..."
+                        class="px-4 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-emerald-500 w-full sm:w-64">
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-[11px] uppercase tracking-wider text-slate-600 font-bold border-b border-slate-200">
+                                <th class="py-3 px-4">No</th>
+                                <th class="py-3 px-4">Nama Lengkap</th>
+                                <th class="py-3 px-4">Tahun Lahir / KU</th>
+                                <th class="py-3 px-4">Posisi</th>
+                                <th class="py-3 px-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel Tab: Hasil Raport Pemain -->
+            <div id="panelTabRaport" class="hidden bg-white/95 text-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl">
+                <!-- Form Login Peserta untuk Melihat Raport -->
+                <div id="raportLoginBox" class="max-w-md mx-auto py-4">
+                    <div class="text-center mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Login Raport Peserta</h3>
+                        <p class="text-xs text-slate-500 mt-1">Masukkan nama lengkap dan password pribadi untuk membuka laporan raport.</p>
+                    </div>
+                    <form id="raportLoginForm" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Peserta</label>
+                            <input id="raportLoginName" type="text" required placeholder="Contoh: Muhammad Rizki Pratama"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Password Raport</label>
+                            <input id="raportLoginPassword" type="password" required placeholder="Masukkan password peserta"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm">
+                        </div>
+                        <p id="raportLoginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></p>
+                        <button type="submit"
+                            class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-unlock-keyhole"></i> Buka Laporan Raport
+                        </button>
+                    </form>
+                    <p class="text-[11px] text-slate-400 text-center mt-4">Password demo peserta: <strong class="text-slate-600">cfa2026</strong></p>
+                </div>
+
+                <!-- Hasil Raport Peserta (Muncul Setelah Login) -->
+                <div id="raportResultBox" class="hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900">Hasil Raport Evaluasi Pemain</h3>
+                            <p class="text-xs text-slate-500">Rekap nilai berkala (skala 0–100) untuk Teknik, Fisik, Taktik, dan Sikap.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                                <i class="fa-solid fa-star"></i> Semester Genap 2026
+                            </span>
+                            <button type="button" onclick="logoutRaport()"
+                                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                            </button>
+                        </div>
+                    </div>
+                    <div id="raportCardsContainer" class="max-w-xl mx-auto"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Pendaftaran Langsung ke WhatsApp -->
+    <section id="daftar" class="py-16 sm:py-20 px-4 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-gradient-to-br from-[#06281e] to-[#041d16] rounded-3xl p-6 sm:p-10 shadow-2xl border border-amber-400/30 text-white">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Pendaftaran Siswa Baru</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-1">Gabung Bersama CFA</h2>
+                    <p class="text-xs sm:text-sm text-emerald-100 mt-2">Isi formulir singkat di bawah ini, data akan langsung terhubung ke WhatsApp Admin CFA.</p>
+                </div>
+
+                <form id="registerForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-100 mb-1.5">Nama Lengkap Anak *</label>
+                            <input id="regName" type="text" required placeholder="Contoh: Muhammad Rizki"
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-emerald-500/40 text-white placeholder-emerald-200/60 text-sm outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-100 mb-1.5">Tahun Kelahiran *</label>
+                            <select id="regBirthYear" required
+                                class="w-full px-4 py-2.5 rounded-xl bg-[#073225] border border-emerald-500/40 text-white text-sm outline-none focus:border-amber-400">
+                                <option value="">-- Pilih Tahun --</option>
+                                <option value="2010">2010</option>
+                                <option value="2011">2011</option>
+                                <option value="2012">2012</option>
+                                <option value="2013">2013</option>
+                                <option value="2014">2014</option>
+                                <option value="2015">2015</option>
+                                <option value="2016">2016</option>
+                                <option value="2017">2017</option>
+                                <option value="2018">2018</option>
+                                <option value="2019">2019</option>
+                                <option value="2020">2020</option>
+                                <option value="2021">2021</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-100 mb-1.5">Nama Orang Tua / Wali *</label>
+                            <input id="regParent" type="text" required placeholder="Contoh: Bapak Budi"
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-emerald-500/40 text-white placeholder-emerald-200/60 text-sm outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-100 mb-1.5">Nomor WhatsApp Aktif *</label>
+                            <input id="regPhone" type="tel" required placeholder="Contoh: 081234567890"
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-emerald-500/40 text-white placeholder-emerald-200/60 text-sm outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-[#041d16] font-extrabold text-sm shadow-xl flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pendaftaran via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#031510] text-emerald-200/80 py-10 px-4 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-futbol text-amber-400 text-lg"></i>
+                <span class="font-bold text-white">Cimahi Football Academy (CFA)</span>
+            </div>
+            <p>&copy; <span id="yearNow"></span> Cimahi Football Academy. Seluruh hak cipta dilindungi.</p>
+            <a href="https://absensi-cfa-absensi-cfa.9hp1j7.easypanel.host/" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-semibold">
+                Portal Absensi CFA
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Data contoh Anggota & Raport CFA (dapat diubah sesuai data asli klub)
+        const cfaMembers = [
+            { nama: 'Muhammad Rizki Pratama', password: 'cfa2026', tahun: 2015, ku: 'KU-11', posisi: 'Penyerang (ST)', status: 'Aktif', nilai: { teknik: 86, fisik: 82, taktik: 80, sikap: 92 }, catatan: 'Sangat aktif dalam latihan dan memiliki finishing yang tajam.' },
+            { nama: 'Rayhan Aditya Saputra', password: 'cfa2026', tahun: 2014, ku: 'KU-12', posisi: 'Gelandang (CM)', status: 'Aktif', nilai: { teknik: 88, fisik: 85, taktik: 87, sikap: 90 }, catatan: 'Visi bermain bagus, disiplin tinggi saat sesi taktik.' },
+            { nama: 'Farel Alif Ramadhan', password: 'cfa2026', tahun: 2016, ku: 'KU-10', posisi: 'Sayap Kanan (RW)', status: 'Aktif', nilai: { teknik: 84, fisik: 80, taktik: 78, sikap: 88 }, catatan: 'Kecepatan lari sangat baik, terus tingkatkan akurasi crossing.' },
+            { nama: 'Daffa Maulana Yusuf', password: 'cfa2026', tahun: 2013, ku: 'KU-13', posisi: 'Bek Tengah (CB)', status: 'Aktif', nilai: { teknik: 81, fisik: 88, taktik: 85, sikap: 91 }, catatan: 'Tangguh dalam duel udara dan mampu memimpin lini belakang.' },
+            { nama: 'Zaki Hidayatulloh', password: 'cfa2026', tahun: 2012, ku: 'KU-14', posisi: 'Kiper (GK)', status: 'Aktif', nilai: { teknik: 85, fisik: 84, taktik: 82, sikap: 94 }, catatan: 'Refleks cepat dan komunikasi dengan pemain bertahan sangat baik.' },
+            { nama: 'Bintang Putra Wijaya', password: 'cfa2026', tahun: 2017, ku: 'KU-9', posisi: 'Gelandang Serang', status: 'Aktif', nilai: { teknik: 80, fisik: 78, taktik: 76, sikap: 89 }, catatan: 'Antusiasme tinggi dalam setiap sesi fun football.' }
+        ];
+        let loggedInRaportMember = null;
+        function switchInfoTab(tab) {
+            const btnA = document.getElementById('tabBtnAnggota');
+            const btnR = document.getElementById('tabBtnRaport');
+            const panelA = document.getElementById('panelTabAnggota');
+            const panelR = document.getElementById('panelTabRaport');
+
+            if (tab === 'anggota') {
+                btnA.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-[#041d16] shadow-md transition flex items-center gap-2';
+                btnR.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition flex items-center gap-2';
+                panelA.classList.remove('hidden');
+                panelR.classList.add('hidden');
+            } else {
+                btnR.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-[#041d16] shadow-md transition flex items-center gap-2';
+                btnA.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition flex items-center gap-2';
+                panelR.classList.remove('hidden');
+                panelA.classList.add('hidden');
+            }
+        }
+
+        function renderMembersTable() {
+            const q = (document.getElementById('memberSearchInput')?.value || '').toLowerCase();
+            const tbody = document.getElementById('membersTableBody');
+            if (!tbody) return;
+            const filtered = cfaMembers.filter(m =>
+                m.nama.toLowerCase().includes(q) || m.ku.toLowerCase().includes(q) || m.posisi.toLowerCase().includes(q)
+            );
+            tbody.innerHTML = filtered.map((m, i) => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-4 font-mono text-slate-400">${i + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${m.nama}</td>
+                    <td class="py-3 px-4"><span class="font-semibold text-emerald-700">${m.ku}</span> <span class="text-slate-400">(${m.tahun})</span></td>
+                    <td class="py-3 px-4 text-slate-600">${m.posisi}</td>
+                    <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">${m.status}</span></td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" class="text-center py-6 text-slate-400">Anggota tidak ditemukan.</td></tr>';
+        }
+
+        function renderRaportCards() {
+            const container = document.getElementById('raportCardsContainer');
+            const loginBox = document.getElementById('raportLoginBox');
+            const resultBox = document.getElementById('raportResultBox');
+            if (!container || !loginBox || !resultBox) return;
+
+            if (!loggedInRaportMember) {
+                loginBox.classList.remove('hidden');
+                resultBox.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+
+            loginBox.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+
+            const m = loggedInRaportMember;
+            const rata = Math.round((m.nilai.teknik + m.nilai.fisik + m.nilai.taktik + m.nilai.sikap) / 4);
+            const predikat = rata >= 85 ? 'Sangat Baik (A)' : rata >= 78 ? 'Baik (B)' : 'Cukup (C)';
+            container.innerHTML = `
+                <div class="p-5 sm:p-6 rounded-2xl border-2 border-emerald-200 bg-slate-50 shadow-sm">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Laporan Pribadi Peserta</span>
+                            <h4 class="font-extrabold text-slate-900 text-lg">${m.nama}</h4>
+                            <p class="text-xs text-emerald-700 font-bold">${m.ku} (${m.tahun}) • ${m.posisi}</p>
+                        </div>
+                        <span class="px-3.5 py-2 rounded-xl bg-emerald-700 text-amber-300 text-lg font-black">${rata}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 text-xs mb-4">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between"><span class="text-slate-500">Teknik</span><strong class="text-slate-900">${m.nilai.teknik}</strong></div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between"><span class="text-slate-500">Fisik</span><strong class="text-slate-900">${m.nilai.fisik}</strong></div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between"><span class="text-slate-500">Taktik</span><strong class="text-slate-900">${m.nilai.taktik}</strong></div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between"><span class="text-slate-500">Sikap</span><strong class="text-slate-900">${m.nilai.sikap}</strong></div>
+                    </div>
+                    <p class="text-xs font-extrabold text-amber-700 mb-1.5">Predikat: ${predikat}</p>
+                    <p class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200">${m.catatan}</p>
+                </div>
+            `;
+        }
+
+        function logoutRaport() {
+            loggedInRaportMember = null;
+            renderRaportCards();
+        }
+
+        document.getElementById('raportLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const namaInput = document.getElementById('raportLoginName').value.trim().toLowerCase();
+            const passInput = document.getElementById('raportLoginPassword').value.trim();
+            const errEl = document.getElementById('raportLoginError');
+
+            const matched = cfaMembers.find(m => m.nama.toLowerCase() === namaInput);
+            if (!matched || matched.password !== passInput) {
+                errEl.textContent = 'Nama peserta atau password raport salah!';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            loggedInRaportMember = matched;
+            this.reset();
+            renderRaportCards();
+        });
+
+        renderMembersTable();
+        renderRaportCards();
+
+        // Kirim form pendaftaran ke WhatsApp Admin CFA
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nama = document.getElementById('regName').value.trim();
+            const tahun = document.getElementById('regBirthYear').value;
+            const ortu = document.getElementById('regParent').value.trim();
+            const hp = document.getElementById('regPhone').value.trim();
+
+            const adminWA = '6288706347271'; // Nomor Admin CFA (088706347271)
+            const pesan = `Halo Admin Cimahi Football Academy (CFA),%0A%0ASaya ingin mendaftarkan anak untuk ikut latihan:%0A- Nama Anak: ${encodeURIComponent(nama)}%0A- Tahun Lahir: ${encodeURIComponent(tahun)}%0A- Orang Tua/Wali: ${encodeURIComponent(ortu)}%0A- No. WA: ${encodeURIComponent(hp)}%0A%0AMohon info jadwal & persyaratannya. Terima kasih!`;
+            window.open(`https://wa.me/${adminWA}?text=${pesan}`, '_blank');
+        });
+    </script>
+</body>
+</html>
